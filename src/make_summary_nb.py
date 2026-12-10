@@ -194,7 +194,7 @@ cells = [
     md("- **LightGBM gana en todo**: en 2015 tiene Gini 0.388, contra 0.338 del scorecard y 0.357 "
        "de Lending Club. La ventaja de 5 puntos sobre el scorecard es estadísticamente sólida "
        "(intervalo de confianza 95%: 4.7–5.3).\n"
-       "- **Advertencia honesta:** en *train* LightGBM saca 0.47 y en *test* 0.37. Esa brecha "
+       "- **Sobreajuste:** en *train* LightGBM saca 0.47 y en *test* 0.37. Esa brecha "
        "indica que memoriza algo de los datos de entrenamiento (sobreajuste moderado). Como su "
        "desempeño en 2015 se sostiene, no invalida el modelo, pero hay que mencionarlo; más "
        "abajo se muestra una versión que lo corrige.\n\n"
@@ -305,7 +305,7 @@ cells = [
        "sin costo de fondeo a ~USD 6–10 M con fondeo de 4–6%."),
 
     # ------------------------------------------------------------------ 8
-    md("---\n## 8. Conclusiones, limitaciones y siguientes pasos\n\n"
+    md("---\n## 8. Conclusiones, limitaciones y trabajo futuro\n\n"
        "### Conclusiones\n"
        "- Se construyó un **scorecard interpretable** de 10 variables que iguala al grado de Lending "
        "Club en desarrollo y queda a 2 puntos de Gini en 2015, con estabilidad excelente (PSI 0.004).\n"
@@ -319,7 +319,7 @@ cells = [
        "castiga en la dirección equivocada.\n"
        "- **Fintech o fondeador con márgenes estrechos:** **LightGBM** con SHAP para las explicaciones. "
        "Sus ~USD 6 M extra por cosecha justifican el costo de gobernarlo.\n\n"
-       "### Limitaciones (dichas abiertamente)\n"
+       "### Limitaciones\n"
        "- Solo créditos a **36 meses**.\n"
        "- **Población ya filtrada por Lending Club:** no vemos a los rechazados, lo que se conoce "
        "como sesgo de *reject inference*.\n"
@@ -328,9 +328,15 @@ cells = [
        "inmovilizado durante la cobranza.\n"
        "- **El LightGBM libre tiene sobreajuste moderado** (brecha de 0.10 de Gini entre train y "
        "test); la versión monotónica lo baja a 0.03.\n\n"
-       "### Siguientes pasos\n"
-       "1. README del repositorio con estos resultados.\n"
-       "2. App en Streamlit: capturar un solicitante y obtener score, PD, puntos por variable y decisión."),
+       "### Trabajo futuro\n"
+       "1. **Reject inference:** incorporar las solicitudes rechazadas que publica Lending Club "
+       "para corregir el sesgo de entrenar solo con créditos aprobados.\n"
+       "2. **Recalibración de la PD:** ajustar el nivel de la PD con la tasa de default más reciente "
+       "observada, sin cambiar el ordenamiento, para que la pérdida esperada coincida con la real.\n"
+       "3. **Monitoreo:** seguir con PSI y CSI la población de solicitantes de 2016–2018 para "
+       "detectar cuándo el modelo necesita reentrenarse.\n"
+       "4. **Modelo de precio:** pasar de decidir *a quién* fondear a decidir *a qué tasa*, usando "
+       "la PD y la pérdida esperada de cada solicitante."),
 
     # ------------------------------------------------------------------ 9
     md("---\n## Anexo — Mapa del proyecto\n\n"

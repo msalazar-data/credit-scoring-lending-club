@@ -64,6 +64,13 @@ Modelo de originación de crédito de punta a punta:
 - La utilidad no descuenta el valor del dinero en el tiempo ni cobra el capital inmovilizado durante la cobranza.
 - La perspectiva es la de un fondeador que elige qué créditos financiar a la tasa ya fijada por Lending Club; no se modela la decisión de precio.
 
+## Trabajo futuro
+
+- **Reject inference** con las solicitudes rechazadas que publica Lending Club.
+- **Recalibración de la PD** a la tasa de default más reciente, sin cambiar el ordenamiento.
+- **Monitoreo** de la población 2016–2018 con PSI/CSI para definir cuándo reentrenar.
+- **Modelo de precio:** decidir la tasa por solicitante a partir de su PD y su pérdida esperada.
+
 ## Reproducir
 
 ```bash
