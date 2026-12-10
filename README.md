@@ -5,7 +5,7 @@ Modelo de originación de crédito de punta a punta:
 - **Validación:** fuera de tiempo, con métricas de riesgo.
 - **Dinero:** la PD se traduce a pérdida esperada (PD × LGD × EAD) y a un **punto de corte con la P&L real** de una cosecha completa.
 
-> 📄 **Resumen ejecutivo, sin código y explicado paso a paso:** [`reports/00_resumen.html`](reports/00_resumen.html) (descárgalo y ábrelo en el navegador) · versión notebook: [`notebooks/00_resumen.ipynb`](notebooks/00_resumen.ipynb)
+> 📄 **Resumen ejecutivo, sin código y explicado paso a paso:** [abrir el resumen](https://msalazar-data.github.io/credit-scoring-lending-club/reports/00_resumen.html) · versión notebook: [`notebooks/00_resumen.ipynb`](notebooks/00_resumen.ipynb)
 
 ---
 
