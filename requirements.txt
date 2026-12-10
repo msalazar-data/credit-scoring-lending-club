@@ -1,0 +1,11 @@
+pandas
+numpy
+pyarrow
+scikit-learn
+lightgbm
+shap
+optbinning
+matplotlib
+seaborn
+jupyterlab
+streamlit

@@ -1,0 +1,4 @@
+muestra,Gini LGBM,KS LGBM,Gini scorecard,KS scorecard,Gini LC sub_grade
+train,0.47,0.344,0.327,0.235,0.312
+test,0.373,0.272,0.316,0.225,0.311
+oot,0.388,0.282,0.338,0.245,0.357
