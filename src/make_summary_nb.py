@@ -21,6 +21,8 @@ cells = [
        "Este notebook reúne todo lo que se hizo en los notebooks `01`–`04` y lo explica sin dar "
        "nada por sabido. No reentrena nada: lee los resultados guardados en `reports/` y los "
        "modelos de `models/`.\n\n"
+       "**App interactiva:** [probar el modelo](https://credit-scoring-lending-club-ggdg6idpmaidmurmkoakwj.streamlit.app/) — captura un solicitante y obtén score, PD, "
+       "puntos y decisión, o compara el scorecard con LightGBM en solicitantes reales de 2015.\n\n"
        "---\n"
        "## Resumen en 1 minuto\n\n"
        "- **Qué se construyó:** dos modelos que estiman la **probabilidad de que un crédito no se pague** "

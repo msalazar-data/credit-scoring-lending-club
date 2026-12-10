@@ -5,6 +5,8 @@ Modelo de originación de crédito de punta a punta:
 - **Validación:** fuera de tiempo, con métricas de riesgo.
 - **Dinero:** la PD se traduce a pérdida esperada (PD × LGD × EAD) y a un **punto de corte con la P&L real** de una cosecha completa.
 
+> 🧮 **App interactiva:** [probar el modelo](https://credit-scoring-lending-club-ggdg6idpmaidmurmkoakwj.streamlit.app/) — captura un solicitante o compara scorecard vs LightGBM en casos reales de 2015
+>
 > 📄 **Resumen ejecutivo, sin código y explicado paso a paso:** [abrir el resumen](https://msalazar-data.github.io/credit-scoring-lending-club/reports/00_resumen.html) · versión notebook: [`notebooks/00_resumen.ipynb`](notebooks/00_resumen.ipynb)
 
 ---
@@ -15,6 +17,8 @@ Una app de Streamlit con dos modos:
 
 - **Capturar solicitud:** introduces los datos de un solicitante y obtienes score, PD, puntos por variable, razones principales, pérdida esperada y la decisión según el costo de fondeo.
 - **Casos reales 2015:** 500 solicitudes que los modelos nunca vieron, con el scorecard y el LightGBM monotónico lado a lado: puntos contra SHAP, decisión de cada uno y qué pasó en realidad. Incluye la tabla de desacuerdos de toda la cosecha 2015: con fondeo de 4%, los créditos que solo aprueba LightGBM caen 23.5% y los que solo aprueba el scorecard, 30.0%.
+
+**[Abrir la app](https://credit-scoring-lending-club-ggdg6idpmaidmurmkoakwj.streamlit.app/)** · o localmente:
 
 ```bash
 streamlit run app/streamlit_app.py
