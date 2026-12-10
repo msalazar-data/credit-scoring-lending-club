@@ -1,0 +1,294 @@
+{
+ "intercept": -1.9116101838578548,
+ "coefs": {
+  "fico_range_low": -0.5642092072446131,
+  "annual_inc": -0.22249981891692486,
+  "acc_open_past_24mths": -0.8394241308357394,
+  "loan_to_income": -0.8783844754835163,
+  "mths_since_recent_inq": -0.8473330034664809,
+  "bc_open_to_buy": -0.6096657689952308,
+  "tot_hi_cred_lim": -0.5373464714431266,
+  "dti": -0.6330807333330954,
+  "mths_since_recent_bc": -0.5669947880349188,
+  "mo_sin_old_rev_tl_op": -0.379971880699501
+ },
+ "variables": [
+  "fico_range_low",
+  "annual_inc",
+  "acc_open_past_24mths",
+  "loan_to_income",
+  "mths_since_recent_inq",
+  "bc_open_to_buy",
+  "tot_hi_cred_lim",
+  "dti",
+  "mths_since_recent_bc",
+  "mo_sin_old_rev_tl_op"
+ ],
+ "LGD": 0.8856093287467957,
+ "EAD_RATIO": 0.5717939734458923,
+ "F": 0.811513364315033,
+ "R_BAD": -0.3552875518798828,
+ "cuts": {
+  "0.00": {
+   "scorecard": 0.4930273458268078,
+   "lgbm": 0.3821151657992467
+  },
+  "0.02": {
+   "scorecard": 0.3258751914748501,
+   "lgbm": 0.3821151657992467
+  },
+  "0.04": {
+   "scorecard": 0.25001150144074735,
+   "lgbm": 0.2589595211881614
+  },
+  "0.06": {
+   "scorecard": 0.20640573410060253,
+   "lgbm": 0.20498809767990106
+  },
+  "0.08": {
+   "scorecard": 0.02308375376363275,
+   "lgbm": 0.018801898338836862
+  }
+ },
+ "approval_oot": {
+  "0.00": {
+   "scorecard": 0.9999894002671132,
+   "lgbm": 0.9845667889169193
+  },
+  "0.02": {
+   "scorecard": 0.9866090041197628,
+   "lgbm": 0.9845667889169193
+  },
+  "0.04": {
+   "scorecard": 0.92815147724944,
+   "lgbm": 0.9005992382325299
+  },
+  "0.06": {
+   "scorecard": 0.8422300424695964,
+   "lgbm": 0.8058588256909259
+  },
+  "0.08": {
+   "scorecard": 0.01037360525181432,
+   "lgbm": 0.011468910983443218
+  }
+ },
+ "agreement_oot": {
+  "0.00": [
+   {
+    "grupo": "Ambos aprueban",
+    "creditos": 278658,
+    "default": 0.14496623100718442,
+    "utilidad_M": 194.03402709960938
+   },
+   {
+    "grupo": "Solo el scorecard aprueba",
+    "creditos": 4365,
+    "default": 0.3974799541809851,
+    "utilidad_M": -1.980060338973999
+   },
+   {
+    "grupo": "Solo LightGBM aprueba",
+    "creditos": 0,
+    "default": null,
+    "utilidad_M": 0.0
+   },
+   {
+    "grupo": "Ambos rechazan",
+    "creditos": 3,
+    "default": 0.3333333333333333,
+    "utilidad_M": -0.000942185812164098
+   }
+  ],
+  "0.02": [
+   {
+    "grupo": "Ambos aprueban",
+    "creditos": 276874,
+    "default": 0.14376575626458243,
+    "utilidad_M": 103.19357299804688
+   },
+   {
+    "grupo": "Solo el scorecard aprueba",
+    "creditos": 2362,
+    "default": 0.38738357324301437,
+    "utilidad_M": -1.5939933061599731
+   },
+   {
+    "grupo": "Solo LightGBM aprueba",
+    "creditos": 1784,
+    "default": 0.3312780269058296,
+    "utilidad_M": -0.5508548617362976
+   },
+   {
+    "grupo": "Ambos rechazan",
+    "creditos": 2006,
+    "default": 0.40927218344965105,
+    "utilidad_M": -1.5062332153320312
+   }
+  ],
+  "0.04": [
+   {
+    "grupo": "Ambos aprueban",
+    "creditos": 250070,
+    "default": 0.12794417563082336,
+    "utilidad_M": 24.87504768371582
+   },
+   {
+    "grupo": "Solo el scorecard aprueba",
+    "creditos": 12621,
+    "default": 0.30021392916567624,
+    "utilidad_M": -5.96548318862915
+   },
+   {
+    "grupo": "Solo LightGBM aprueba",
+    "creditos": 4823,
+    "default": 0.23533070702882022,
+    "utilidad_M": -0.9683799743652344
+   },
+   {
+    "grupo": "Ambos rechazan",
+    "creditos": 15512,
+    "default": 0.33606240330067044,
+    "utilidad_M": -10.909220695495605
+   }
+  ],
+  "0.06": [
+   {
+    "grupo": "Ambos aprueban",
+    "creditos": 219644,
+    "default": 0.11367940849738668,
+    "utilidad_M": -44.2113151550293
+   },
+   {
+    "grupo": "Solo el scorecard aprueba",
+    "creditos": 18729,
+    "default": 0.2516418388595227,
+    "utilidad_M": -10.047674179077148
+   },
+   {
+    "grupo": "Solo LightGBM aprueba",
+    "creditos": 8435,
+    "default": 0.201185536455246,
+    "utilidad_M": -3.294607400894165
+   },
+   {
+    "grupo": "Ambos rechazan",
+    "creditos": 36218,
+    "default": 0.2968965707659175,
+    "utilidad_M": -27.924970626831055
+   }
+  ],
+  "0.08": [
+   {
+    "grupo": "Ambos aprueban",
+    "creditos": 1801,
+    "default": 0.012770682953914493,
+    "utilidad_M": -1.264860987663269
+   },
+   {
+    "grupo": "Solo el scorecard aprueba",
+    "creditos": 1135,
+    "default": 0.02378854625550661,
+    "utilidad_M": -0.7614483833312988
+   },
+   {
+    "grupo": "Solo LightGBM aprueba",
+    "creditos": 1445,
+    "default": 0.01384083044982699,
+    "utilidad_M": -0.91685950756073
+   },
+   {
+    "grupo": "Ambos rechazan",
+    "creditos": 278645,
+    "default": 0.15095192808053257,
+    "utilidad_M": -175.04591369628906
+   }
+  ]
+ },
+ "fee": 0.01,
+ "score_deciles": [
+  522.0,
+  529.0,
+  534.0,
+  539.0,
+  543.0,
+  548.0,
+  554.0,
+  561.0,
+  571.0
+ ],
+ "defaults": {
+  "fico_range_low": 685.0,
+  "annual_inc": 60000.0,
+  "acc_open_past_24mths": 4.0,
+  "loan_to_income": 0.1846153885126114,
+  "mths_since_recent_inq": 6.0,
+  "bc_open_to_buy": 3545.0,
+  "tot_hi_cred_lim": 92818.5,
+  "dti": 16.809999465942383,
+  "mths_since_recent_bc": 14.0,
+  "mo_sin_old_rev_tl_op": 163.0,
+  "loan_amnt": 10050.0
+ },
+ "shap_base_value": -2.077293899061994,
+ "lgbm_features": [
+  "loan_amnt",
+  "home_ownership",
+  "annual_inc",
+  "verification_status",
+  "purpose",
+  "dti",
+  "delinq_2yrs",
+  "fico_range_low",
+  "inq_last_6mths",
+  "open_acc",
+  "pub_rec",
+  "revol_bal",
+  "revol_util",
+  "total_acc",
+  "collections_12_mths_ex_med",
+  "application_type",
+  "acc_now_delinq",
+  "tot_coll_amt",
+  "tot_cur_bal",
+  "total_rev_hi_lim",
+  "acc_open_past_24mths",
+  "avg_cur_bal",
+  "bc_open_to_buy",
+  "bc_util",
+  "chargeoff_within_12_mths",
+  "delinq_amnt",
+  "mo_sin_old_il_acct",
+  "mo_sin_old_rev_tl_op",
+  "mo_sin_rcnt_rev_tl_op",
+  "mo_sin_rcnt_tl",
+  "mort_acc",
+  "mths_since_recent_bc",
+  "mths_since_recent_inq",
+  "num_accts_ever_120_pd",
+  "num_actv_bc_tl",
+  "num_actv_rev_tl",
+  "num_bc_sats",
+  "num_bc_tl",
+  "num_il_tl",
+  "num_op_rev_tl",
+  "num_rev_accts",
+  "num_rev_tl_bal_gt_0",
+  "num_sats",
+  "num_tl_120dpd_2m",
+  "num_tl_30dpd",
+  "num_tl_90g_dpd_24m",
+  "num_tl_op_past_12m",
+  "pct_tl_nvr_dlq",
+  "percent_bc_gt_75",
+  "pub_rec_bankruptcies",
+  "tax_liens",
+  "tot_hi_cred_lim",
+  "total_bal_ex_mort",
+  "total_bc_limit",
+  "total_il_high_credit_limit",
+  "credit_hist_m",
+  "emp_length_y",
+  "loan_to_income"
+ ],
+ "sample_note": "400 créditos al azar de 2015 + 100 casos donde los modelos no coinciden (fondeo 4%)"
+}

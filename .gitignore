@@ -7,3 +7,6 @@ models/*
 !**/.gitkeep
 kaggle.json
 .env
+
+# Configuración local del editor/asistente
+.claude/

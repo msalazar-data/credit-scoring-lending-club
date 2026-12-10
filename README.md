@@ -9,6 +9,17 @@ Modelo de originación de crédito de punta a punta:
 
 ---
 
+## App interactiva
+
+Una app de Streamlit con dos modos:
+
+- **Capturar solicitud:** introduces los datos de un solicitante y obtienes score, PD, puntos por variable, razones principales, pérdida esperada y la decisión según el costo de fondeo.
+- **Casos reales 2015:** 500 solicitudes que los modelos nunca vieron, con el scorecard y el LightGBM monotónico lado a lado: puntos contra SHAP, decisión de cada uno y qué pasó en realidad. Incluye la tabla de desacuerdos de toda la cosecha 2015: con fondeo de 4%, los créditos que solo aprueba LightGBM caen 23.5% y los que solo aprueba el scorecard, 30.0%.
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
 ## Resultados
 
 **Discriminación (Gini)**, con desarrollo 2013–2014 y prueba out-of-time en la cosecha **2015**:
@@ -86,7 +97,7 @@ pip install -r requirements.txt
 python -m src.pipeline
 ```
 
-El comando construye `data/processed/loans.parquet`, genera y ejecuta los notebooks `01` → `04` y el resumen `00`, y exporta `reports/00_resumen.html`.
+El comando construye `data/processed/loans.parquet`, genera y ejecuta los notebooks `01` → `04`, exporta los insumos de la app (`app/assets/`), ejecuta el resumen `00` y exporta `reports/00_resumen.html`.
 
 ## Estructura
 
@@ -95,7 +106,11 @@ src/
   data.py               CSV crudo → créditos cerrados, target, sin leakage → parquet
   sample.py             muestra de modelado, particiones, loan_to_income, Gini/KS/PSI
   make_*_nb.py          generan cada notebook (se editan estos, no los .ipynb)
+  export_app_assets.py  scorecard como tabla + muestra 2015 con PD y SHAP precalculados para la app
   pipeline.py           reproduce todo con un comando
+app/
+  streamlit_app.py      la app; solo necesita pandas, numpy y altair, no los modelos
+  assets/               insumos ligeros (~400 KB): tabla de puntos, muestra 2015, parámetros
 notebooks/
   00_resumen            el proyecto completo explicado
   01_eda                default por cosecha, faltantes, IV, benchmark
@@ -106,4 +121,4 @@ reports/                tablas (.csv), gráficas (figures/) y resumen HTML
 models/                 modelos entrenados (no versionados; se regeneran)
 ```
 
-**Stack:** Python · pandas · scikit-learn · optbinning · LightGBM · SHAP · matplotlib/seaborn · Jupyter
+**Stack:** Python · pandas · scikit-learn · optbinning · LightGBM · SHAP · matplotlib/seaborn · Jupyter · Streamlit

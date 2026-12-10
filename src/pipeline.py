@@ -1,10 +1,12 @@
 """Reproduce el proyecto completo con un comando:  python -m src.pipeline
 
 1. Construye data/processed/loans.parquet (si no existe, o con --rebuild).
-2. Genera y ejecuta los notebooks 01 → 04 y el resumen 00, en ese orden.
+2. Genera y ejecuta los notebooks 01 → 04, exporta los insumos de la app (app/assets)
+   y ejecuta el resumen 00.
 3. Exporta el resumen a reports/00_resumen.html (sin código).
 """
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -22,7 +24,8 @@ STEPS = [  # (generador, notebook)
 
 def run(cmd, cwd=ROOT):
     print("→", " ".join(str(c) for c in cmd), flush=True)
-    subprocess.run(cmd, cwd=cwd, check=True)
+    # Los subprocesos también imprimen caracteres no-ASCII (Δ, →): forzar UTF-8 en Windows.
+    subprocess.run(cmd, cwd=cwd, check=True, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
 
 
 def main():
@@ -44,6 +47,8 @@ def main():
         run([sys.executable, "-m", gen])
         run(jupyter + ["--to", "notebook", "--execute", "--inplace",
                        "--ExecutePreprocessor.timeout=3000", nb], cwd=NB)
+        if gen == "src.make_el_nb":  # modelos listos: exportar lo que usa la app
+            run([sys.executable, "-m", "src.export_app_assets"])
     run(jupyter + ["--to", "html", "--no-input", "00_resumen.ipynb",
                    "--output-dir", str(ROOT / "reports")], cwd=NB)
     print("\nListo. Resumen: reports/00_resumen.html")
